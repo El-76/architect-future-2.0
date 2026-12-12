@@ -4,6 +4,9 @@ GitHub Actions → Settings → Secrets and variables → Actions → New reposi
 
 
 
+New Environment -> dev
+
+
 
 См.
 
