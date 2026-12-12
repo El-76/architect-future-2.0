@@ -26,7 +26,7 @@ variable "image_id" {
 variable "ssh_public_key" {
   description = "SSH public key metadata value, for example ubuntu:ssh-ed25519 AAAA..."
   type        = string
-  default     = "ssh-key-1797017823480"
+  default     = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPwVffm0SlQ4NRrXi2RsuuA2iLVvOkir8r3O9nB1ITuF yandex-cloud"
 }
 
 variable "disk_type" {

@@ -19,12 +19,25 @@ yc iam create-token --no-browser
 ```
 
 ```
+export TF_VAR_yc_token=
+export AWS_SECRET_ACCESS_KEY=
+export AWS_ACCESS_KEY_ID=
+export AWS_REGION="ru-central1"
+```
+
+```
 terraform init
 terraform workspace new dev
 terraform plan
 terraform apply
 ```
 
+```
+terraform init
+terraform workspace select dev
+terraform plan
+terraform destroy
+```
 
 
 
