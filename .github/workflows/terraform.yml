@@ -54,7 +54,6 @@ jobs:
   plan:
     needs: validate
     runs-on: ubuntu-latest
-    environment: dev
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.YC_STORAGE_ACCESS_KEY }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_STORAGE_SECRET_KEY }}
