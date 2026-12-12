@@ -2,6 +2,7 @@ name: Terraform
 
 on:
   pull_request:
+    branches: [main]
     paths:
       - 'Task1Advanced/**'
       - '.github/workflows/terraform.yml'
@@ -51,7 +52,7 @@ jobs:
       - run: terraform validate
 
   plan:
-    if: github.event_name != 'workflow_dispatch' || inputs.action == 'plan'
+    needs: validate
     runs-on: ubuntu-latest
     environment: dev
     env:
@@ -71,8 +72,7 @@ jobs:
       - run: terraform plan -input=false -no-color
 
   apply:
-    if: github.event_name == 'workflow_dispatch' && inputs.action == 'apply'
-    needs: validate
+    needs: plan
     runs-on: ubuntu-latest
     environment: dev
     env:
