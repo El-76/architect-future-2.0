@@ -71,7 +71,7 @@ jobs:
       - run: terraform plan -input=false -no-color
 
   apply:
-    if: github.event_name == 'workflow_dispatch' && inputs.action == 'apply' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'apply'
     needs: validate
     runs-on: ubuntu-latest
     environment: dev
