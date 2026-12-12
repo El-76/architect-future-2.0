@@ -3,12 +3,12 @@ name: Terraform
 on:
   pull_request:
     paths:
-      - 'Task2Advanced/**'
+      - 'Task1Advanced/**'
       - '.github/workflows/terraform.yml'
   push:
     branches: [main, future-2.0]
     paths:
-      - 'Task2Advanced/**'
+      - 'Task1Advanced/**'
       - '.github/workflows/terraform.yml'
   workflow_dispatch:
     inputs:
@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Task2Advanced
+        working-directory: Task1Advanced
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
@@ -53,9 +53,10 @@ jobs:
   plan:
     if: github.event_name != 'workflow_dispatch' || inputs.action == 'plan'
     runs-on: ubuntu-latest
+    environment: dev
     defaults:
       run:
-        working-directory: Task2Advanced
+        working-directory: Task1Advanced
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
@@ -76,7 +77,7 @@ jobs:
     environment: dev
     defaults:
       run:
-        working-directory: Task2Advanced
+        working-directory: Task1Advanced
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
