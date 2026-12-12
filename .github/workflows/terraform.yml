@@ -54,6 +54,10 @@ jobs:
     if: github.event_name != 'workflow_dispatch' || inputs.action == 'plan'
     runs-on: ubuntu-latest
     environment: dev
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.YC_STORAGE_ACCESS_KEY }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_STORAGE_SECRET_KEY }}
+      AWS_REGION: ru-central1
     defaults:
       run:
         working-directory: Task1Advanced
@@ -63,10 +67,6 @@ jobs:
         with:
           terraform_version: "1.10"
       - name: Initialize remote backend
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.YC_STORAGE_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_STORAGE_SECRET_KEY }}
-          AWS_REGION: ru-central1
         run: terraform init -input=false -reconfigure
       - run: terraform plan -input=false -no-color
 
@@ -75,6 +75,10 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     environment: dev
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.YC_STORAGE_ACCESS_KEY }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_STORAGE_SECRET_KEY }}
+      AWS_REGION: ru-central1
     defaults:
       run:
         working-directory: Task1Advanced
@@ -84,10 +88,6 @@ jobs:
         with:
           terraform_version: "1.10"
       - name: Initialize remote backend
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.YC_STORAGE_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_STORAGE_SECRET_KEY }}
-          AWS_REGION: ru-central1
         run: terraform init -input=false -reconfigure
       - run: terraform plan -input=false -out=tfplan
       - run: terraform apply -input=false -auto-approve tfplan
