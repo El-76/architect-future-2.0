@@ -1,21 +1,35 @@
-GitHub Actions → Settings → Secrets and variables → Actions → New repository secret:
-- Идентификатор ключа → YC_STORAGE_ACCESS_KEY
-- Секретный ключ → YC_STORAGE_SECRET_KEY
+## Интеграция с CI/CD и удалённым хранением состояния
 
+### Описание
 
+Интеграция проведена с Github.
 
-New Environment -> dev
+Переменные и секреты настроены на уровне репозитория:
 
+![Переменные](./Variables.png)
 
+![Секреты](./Secrets.png)
 
-См.
+В репозитории создано окружение dev, которое требует одобрения шагов pipeline:
+
+![Dev](./Dev.png)
+
+![Dev Settings](Dev%20Settings.png)
+
+Шаг `apply` соответственно содержит ссылку на это настроенное окружение: `environment: dev`, поэтому требует одобрение при запуске в отличие от других шагов:
+
+![Approval](./Approval.png)
+
+![Approval-2](./Approval-2.png)
+
+![Approval-3](./Approval-3.png)
+
+![Approval-4](./Approval-4.png)
+
+Файл настроек лежит в корне проекта по пути:
 
 ```
 .github/workflows/terraform.yml
 ```
 
-Идентификатор ключа:
-
-
-Секретный ключ:
-
+\- иначе Github его не увидит, файл ссылается на каталог первого задания.

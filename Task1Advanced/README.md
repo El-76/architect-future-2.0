@@ -35,9 +35,9 @@ yc iam create-token --no-browser
 Устанавливаем переменные:
 
 ```
-export TF_VAR_yc_token=
-export AWS_SECRET_ACCESS_KEY=
-export AWS_ACCESS_KEY_ID=
+export TF_VAR_yc_token=<токен>
+export AWS_SECRET_ACCESS_KEY=<берём из облака>
+export AWS_ACCESS_KEY_ID=<берём из облака>
 export AWS_REGION="ru-central1"
 ```
 
