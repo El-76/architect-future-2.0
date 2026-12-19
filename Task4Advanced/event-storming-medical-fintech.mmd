@@ -1,0 +1,114 @@
+flowchart LR
+  %% Цвета Event Storming: команда — синий, агрегат — жёлтый, событие — оранжевый,
+  %% внешняя система — серый, политика/реакция — фиолетовый.
+
+  subgraph PAT["Медицинский домен · Управление пациентами"]
+    C_Register["Команда: зарегистрировать пациента"]
+    A_Patient[("Patient")]
+    E_Registered(["PatientRegistered"])
+    C_Consent["Команда: выдать согласие"]
+    A_Consent[("Consent")]
+    E_Consent(["PatientConsentGranted"])
+    C_Register --> A_Patient --> E_Registered
+    C_Consent --> A_Consent --> E_Consent
+  end
+
+  subgraph SCH["Медицинский домен · Управление расписанием"]
+    C_Book["Команда: записать пациента"]
+    C_Cancel["Команда: отменить запись"]
+    A_Booking[("VisitBooking")]
+    E_Booked(["VisitBooked"])
+    E_Cancelled(["VisitCancelled"])
+    C_Book --> A_Booking --> E_Booked
+    C_Cancel --> A_Booking --> E_Cancelled
+  end
+
+  subgraph CARE["Медицинский домен · Медицинское обслуживание"]
+    P_Booking["Реакция: запланировать / отменить приём"]
+    A_Visit[("Visit")]
+    E_Completed(["AppointmentCompleted"])
+    C_Lab["Команда: запросить лабораторный анализ"]
+    C_AI["Команда: запросить ИИ-исследование"]
+    P_Lab["Реакция: учесть результат"]
+    P_AI["Реакция: учесть результат"]
+    E_Booked --> P_Booking --> A_Visit
+    E_Cancelled --> P_Booking
+    A_Visit --> E_Completed
+  end
+
+  subgraph DIAG["Медицинский домен · Диагностика и исследования"]
+    A_Study[("StudyRequest")]
+    E_LabRequested(["LabTestRequested"])
+    E_AIRequested(["AIStudyRequested"])
+    X_Lab[["Лаборатория"]]
+    X_AI[["Система ИИ-анализа"]]
+    E_LabProcessed(["LabTestProcessed"])
+    E_AIProcessed(["AIStudyProcessed"])
+    C_Lab --> A_Study --> E_LabRequested --> X_Lab --> E_LabProcessed
+    C_AI --> A_Study --> E_AIRequested --> X_AI --> E_AIProcessed
+    E_LabProcessed --> P_Lab
+    E_AIProcessed --> P_AI
+  end
+
+  subgraph BILLMED["Медицинский домен · Учёт медицинских услуг"]
+    P_Visit["Реакция: зафиксировать завершённую услугу"]
+    P_LabService["Реакция: зафиксировать услугу"]
+    P_AIService["Реакция: зафиксировать услугу"]
+    A_Service[("ServiceRecord · факт и сумма к оплате")]
+    E_Service(["MedicalServiceRecorded"])
+    E_Completed --> P_Visit --> A_Service --> E_Service
+    E_LabProcessed --> P_LabService --> A_Service
+    E_AIProcessed --> P_AIService --> A_Service
+  end
+
+  subgraph FINC["Финтех-домен · Клиент и финансовый профиль"]
+    P_CreateCustomer["Реакция: создать / обновить связь при наличии разрешения"]
+    A_FinCustomer[("FinancialCustomer")]
+    A_Risk[("RiskProfile")]
+    E_Registered --> P_CreateCustomer --> A_FinCustomer
+    E_Consent --> P_CreateCustomer
+  end
+
+  subgraph INVOICE["Финтех-домен · Выставление счетов"]
+    P_Calculate["Реакция: рассчитать сумму и выставить счёт"]
+    A_Invoice[("Invoice")]
+    E_Invoice(["InvoiceIssued"])
+    E_Service --> P_Calculate --> A_Invoice --> E_Invoice
+  end
+
+  subgraph PAY["Финтех-домен · Платежи и расчёты"]
+    A_Payment[("Payment")]
+    E_Payment(["PaymentReceived"])
+    A_Settlement[("Settlement")]
+    P_Settle["Реакция: учесть поступление"]
+    E_Invoice --> P_Present
+    P_Present["Реакция: показать сумму и состояние счёта"]
+    C_Pay["Команда: принять платёж"]
+    C_Pay --> A_Payment --> E_Payment --> P_Settle --> A_Settlement
+  end
+
+  subgraph LOAN["Финтех-домен · Кредитование"]
+    P_CreateLoan["Реакция: сформировать кредитный договор"]
+    A_LoanApp[("LoanApplication")]
+    A_Loan[("LoanContract")]
+    E_LoanSigned(["LoanContractSigned"])
+    P_LoanSchedule["Реакция: настроить перечисление / погашение"]
+    P_CreateLoan --> A_LoanApp --> A_Loan --> E_LoanSigned
+    E_LoanSigned --> P_LoanSchedule --> A_Settlement
+  end
+
+  E_Invoice --> P_CreateLoan
+
+  classDef command fill:#8ecae6,stroke:#277da1,color:#102a43;
+  classDef aggregate fill:#ffd166,stroke:#d69e00,color:#3d2c00;
+  classDef event fill:#f4a261,stroke:#d66b1f,color:#3b1f0b;
+  classDef policy fill:#cdb4db,stroke:#8155a6,color:#271638;
+  classDef external fill:#d9e2ec,stroke:#829ab1,color:#243b53;
+
+  class C_Register,C_Consent,C_Book,C_Cancel,C_Lab,C_AI,C_Pay command;
+  class A_Patient,A_Consent,A_Booking,A_Visit,A_Study,A_Service,A_FinCustomer,A_Risk,A_Invoice,A_Payment,A_Settlement,A_LoanApp,A_Loan aggregate;
+  class E_Registered,E_Consent,E_Booked,E_Cancelled,E_Completed,E_LabRequested,E_AIRequested,E_LabProcessed,E_AIProcessed,E_Service,E_Invoice,E_Payment,E_LoanSigned event;
+  class P_Booking,P_Lab,P_AI,P_Visit,P_LabService,P_AIService,P_CreateCustomer,P_Calculate,P_Settle,P_Present,P_CreateLoan,P_LoanSchedule policy;
+  class X_Lab,X_AI external;
+
+  linkStyle default stroke:#829ab1,stroke-width:1.5px;
