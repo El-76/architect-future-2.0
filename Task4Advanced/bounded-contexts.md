@@ -1,4 +1,4 @@
-## Домены и Bounded contexts
+## Домены и bounded contexts
 
 ### Медицинский домен
 
