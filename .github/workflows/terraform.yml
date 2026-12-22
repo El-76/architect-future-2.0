@@ -5,20 +5,15 @@ on:
     branches: [main]
     paths:
       - 'Task1Advanced/**'
+      - 'Task2Advanced/**'
       - '.github/workflows/terraform.yml'
   push:
     branches: [main, future-2.0]
     paths:
       - 'Task1Advanced/**'
+      - 'Task2Advanced/**'
       - '.github/workflows/terraform.yml'
   workflow_dispatch:
-    inputs:
-      action:
-        description: Operation to run
-        type: choice
-        options: [plan, apply]
-        required: true
-        default: plan
 
 permissions:
   contents: read
@@ -30,7 +25,6 @@ concurrency:
 env:
   TF_IN_AUTOMATION: true
   TF_INPUT: false
-  TF_WORKSPACE: dev
   TF_VAR_cloud_id: ${{ vars.TF_VAR_CLOUD_ID }}
   TF_VAR_folder_id: ${{ vars.TF_VAR_FOLDER_ID }}
   TF_VAR_yc_token: ${{ secrets.TF_VAR_YC_TOKEN }}
@@ -67,8 +61,8 @@ jobs:
         with:
           terraform_version: "1.10"
       - name: Initialize remote backend
-        run: terraform init -input=false -reconfigure
-      - run: terraform plan -input=false -no-color
+        run: terraform init -input=false -reconfigure -backend-config=envs/dev/backend.tfvars
+      - run: terraform plan -input=false -no-color -var-file=envs/dev/terraform.tfvars
 
   apply:
     needs: plan
@@ -87,7 +81,7 @@ jobs:
         with:
           terraform_version: "1.10"
       - name: Initialize remote backend
-        run: terraform init -input=false -reconfigure
-      - run: terraform plan -input=false -out=tfplan
+        run: terraform init -input=false -reconfigure -backend-config=envs/dev/backend.tfvars
+      - run: terraform plan -input=false -var-file=envs/dev/terraform.tfvars -out=tfplan
       - run: terraform apply -input=false -auto-approve tfplan
 
