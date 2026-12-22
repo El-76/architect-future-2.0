@@ -23,6 +23,51 @@ variable "image_id" {
   default     = "fd8agiq9aok066d238qs"
 }
 
+variable "name" {
+  description = "Name of the virtual machine."
+  type        = string
+}
+
+variable "zone" {
+  description = "Yandex Cloud availability zone."
+  type        = string
+}
+
+variable "subnet_id" {
+  description = "Subnet ID for the VM network interface."
+  type        = string
+}
+
+variable "platform_id" {
+  description = "Yandex Compute platform identifier."
+  type        = string
+}
+
+variable "cores" {
+  description = "Number of CPU cores."
+  type        = number
+}
+
+variable "memory_gb" {
+  description = "Amount of RAM in GB."
+  type        = number
+}
+
+variable "boot_disk_size_gb" {
+  description = "Boot disk size in GB."
+  type        = number
+}
+
+variable "data_disk_size_gb" {
+  description = "Data disk size in GB."
+  type        = number
+}
+
+variable "assign_public_ip" {
+  description = "Whether to assign a public NAT IP."
+  type        = bool
+}
+
 variable "ssh_public_key" {
   description = "SSH public key metadata value, for example ubuntu:ssh-ed25519 AAAA..."
   type        = string
