@@ -29,23 +29,25 @@ flowchart LR
     E_Completed(["AppointmentCompleted"])
     C_Lab["Команда: запросить лабораторный анализ"]
     C_AI["Команда: запросить ИИ-исследование"]
+    E_LabRequested(["LabTestRequested"])
+    E_AIRequested(["AIStudyRequested"])
     P_Lab["Реакция: учесть результат"]
     P_AI["Реакция: учесть результат"]
     E_Booked --> P_Booking --> A_Visit
     E_Cancelled --> P_Booking
     A_Visit --> E_Completed
+    C_Lab --> E_LabRequested
+    C_AI --> E_AIRequested
   end
 
   subgraph DIAG["Медицинский домен · Диагностика и исследования"]
     A_Study[("StudyRequest")]
-    E_LabRequested(["LabTestRequested"])
-    E_AIRequested(["AIStudyRequested"])
     X_Lab[["Лаборатория"]]
     X_AI[["Система ИИ-анализа"]]
     E_LabProcessed(["LabTestProcessed"])
     E_AIProcessed(["AIStudyProcessed"])
-    C_Lab --> A_Study --> E_LabRequested --> X_Lab --> E_LabProcessed
-    C_AI --> A_Study --> E_AIRequested --> X_AI --> E_AIProcessed
+    E_LabRequested --> A_Study --> X_Lab --> E_LabProcessed
+    E_AIRequested --> A_Study --> X_AI --> E_AIProcessed
     E_LabProcessed --> P_Lab
     E_AIProcessed --> P_AI
   end
@@ -69,18 +71,15 @@ flowchart LR
     E_Consent --> P_CreateCustomer
   end
 
-  subgraph INVOICE["Финтех-домен · Выставление счетов"]
+  subgraph PAY["Финтех-домен · Платежи и расчёты"]
     P_Calculate["Реакция: рассчитать сумму и выставить счёт"]
     A_Invoice[("Invoice")]
-    E_Invoice(["InvoiceIssued"])
-    E_Service --> P_Calculate --> A_Invoice --> E_Invoice
-  end
-
-  subgraph PAY["Финтех-домен · Платежи и расчёты"]
     A_Payment[("Payment")]
+    E_Invoice(["InvoiceIssued"])
     E_Payment(["PaymentReceived"])
     A_Settlement[("Settlement")]
     P_Settle["Реакция: учесть поступление"]
+    E_Service --> P_Calculate --> A_Invoice --> E_Invoice
     E_Invoice --> P_Present
     P_Present["Реакция: показать сумму и состояние счёта"]
     C_Pay["Команда: принять платёж"]
