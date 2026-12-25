@@ -1,0 +1,9 @@
+name              = "prod-vm"
+zone              = "ru-central1-e"
+subnet_id         = "ajcem8ig6p37ude1qr56"
+platform_id       = "standard-v3"
+cores             = 8
+memory_gb         = 16
+boot_disk_size_gb = 10
+data_disk_size_gb = 100
+assign_public_ip  = true

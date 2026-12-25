@@ -1,0 +1,170 @@
+<mxfile host="Electron" agent="Codex">
+  <diagram id="medical-fintech-context" name="Архитектура">
+    <mxGraphModel dx="4838" dy="3225" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="Клиентский интерфейс оператора" vertex="1">
+          <mxGeometry height="100" width="250" x="520" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="bi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="BI-система" vertex="1">
+          <mxGeometry height="100" width="250" x="1120" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dwh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=20;fontStyle=1;arcSize=12;" value="DWH" vertex="1">
+          <mxGeometry height="120" width="250" x="520" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="ИИ-сервисы" vertex="1">
+          <mxGeometry height="110" width="250" x="70" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="esb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="Сервисная шина предприятия (ESB)" vertex="1">
+          <mxGeometry height="110" width="250" x="520" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="fintech" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="Финтех-сервисы" vertex="1">
+          <mxGeometry height="110" width="250" x="1120" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="internal" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="Внутренние сервисы" vertex="1">
+          <mxGeometry height="110" width="250" x="520" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="dwh" value="Медицинские данные, снимки">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="dwh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="bi" value="Данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="ai" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="esb" value="Медицинские данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="esb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="fintech" value="Финансовые данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="internal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="esb" value="Внутренние финансовые данные, управление клиниками и т. д.">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-1" edge="1" parent="1" source="esb" style="endArrow=classic;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=default;labelBackgroundColor=none;defaultLabelBackgroundColor=page;labelPadding=0 4;resizable=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;startArrow=classic;startFill=1;" target="dwh" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="700" y="540" as="sourcePoint" />
+            <mxPoint x="750" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="Клиентский интерфейс оператора" vertex="1">
+          <mxGeometry height="100" width="250" x="140" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="BI-система" vertex="1">
+          <mxGeometry height="100" width="250" x="1120" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=20;fontStyle=1;arcSize=12;" value="DWH DB Replica" vertex="1">
+          <mxGeometry height="120" width="250" x="520" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="ИИ-сервисы" vertex="1">
+          <mxGeometry height="110" width="250" x="70" y="1630" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="Сервисная шина предприятия (ESB)" vertex="1">
+          <mxGeometry height="110" width="250" x="520" y="1630" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="Финтех-сервисы" vertex="1">
+          <mxGeometry height="110" width="250" x="1120" y="1630" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="Внутренние сервисы" vertex="1">
+          <mxGeometry height="110" width="250" x="520" y="1840" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-9" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="BIdB-lrbjuEXGsphb84a-15" value="Медицинские данные, снимки">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-10" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="BIdB-lrbjuEXGsphb84a-3" value="Данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-11" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="BIdB-lrbjuEXGsphb84a-6" value="Медицинские данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-12" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="BIdB-lrbjuEXGsphb84a-7" value="Финансовые данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-13" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="BIdB-lrbjuEXGsphb84a-6" value="Внутренние финансовые данные, управление клиниками и т. д.">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-14" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-6" style="endArrow=classic;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=default;labelBackgroundColor=none;defaultLabelBackgroundColor=page;labelPadding=0 4;resizable=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;startArrow=classic;startFill=1;" target="BIdB-lrbjuEXGsphb84a-4" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="700" y="1530" as="sourcePoint" />
+            <mxPoint x="750" y="1480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=20;fontStyle=1;arcSize=12;" value="Медицинская ИС" vertex="1">
+          <mxGeometry height="120" width="250" x="140" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-16" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-15" style="endArrow=classic;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=default;labelBackgroundColor=none;defaultLabelBackgroundColor=page;labelPadding=0 4;resizable=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="BIdB-lrbjuEXGsphb84a-4" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="530" y="1260" as="sourcePoint" />
+            <mxPoint x="580" y="1210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="Клиентский интерфейс оператора" vertex="1">
+          <mxGeometry height="100" width="250" x="600" y="2040" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=18;fontStyle=1;arcSize=12;" value="Data lakehouse" vertex="1">
+          <mxGeometry height="100" width="250" x="1210" y="2060" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="ИИ-сервисы" vertex="1">
+          <mxGeometry height="110" width="250" x="160" y="2640" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=18;fontStyle=1;arcSize=12;" value="Сервисная шина предприятия (ESB)&lt;br&gt;+ ACL" vertex="1">
+          <mxGeometry height="110" width="250" x="610" y="2640" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="Финтех-сервисы" vertex="1">
+          <mxGeometry height="110" width="250" x="1210" y="2640" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontStyle=1;arcSize=12;" value="Внутренние сервисы" vertex="1">
+          <mxGeometry height="110" width="250" x="610" y="2850" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-24" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="BIdB-lrbjuEXGsphb84a-30" value="Медицинские данные, снимки">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-25" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="BIdB-lrbjuEXGsphb84a-18" value="Данные">
+          <mxGeometry relative="1" x="0.0988" as="geometry">
+            <mxPoint x="860" y="2390" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-26" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="BIdB-lrbjuEXGsphb84a-21" value="Медицинские данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-27" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="BIdB-lrbjuEXGsphb84a-22" value="Финансовые данные">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-28" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4f6d7a;strokeWidth=2;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;" target="BIdB-lrbjuEXGsphb84a-21" value="Внутренние финансовые данные, управление клиниками и т. д.">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-29" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-21" style="endArrow=classic;html=1;rounded=0;fontFamily=Helvetica;fontSize=12;fontColor=default;labelBackgroundColor=none;defaultLabelBackgroundColor=page;labelPadding=0 4;resizable=0;entryX=0.551;entryY=1.019;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;startArrow=classic;startFill=1;entryPerimeter=0;" target="BIdB-lrbjuEXGsphb84a-30" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="790" y="2540" as="sourcePoint" />
+            <mxPoint x="735" y="2450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-30" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=20;fontStyle=1;arcSize=12;" value="Медицинская ИС" vertex="1">
+          <mxGeometry height="120" width="250" x="600" y="2320" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-32" edge="1" parent="1" source="BIdB-lrbjuEXGsphb84a-21" style="edgeStyle=elbowEdgeStyle;elbow=vertical;endArrow=classic;html=1;curved=0;rounded=0;endSize=8;startSize=8;fontFamily=Helvetica;fontSize=12;fontColor=default;labelBackgroundColor=none;defaultLabelBackgroundColor=page;labelPadding=0 4;resizable=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="BIdB-lrbjuEXGsphb84a-18" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="2510" />
+            </Array>
+            <mxPoint x="1020" y="2510" as="sourcePoint" />
+            <mxPoint x="1070" y="2460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-33" connectable="0" parent="BIdB-lrbjuEXGsphb84a-32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelPadding;fontSize=12;labelBackgroundColor=default;labelPadding=0 4;" value="Данные" vertex="1">
+          <mxGeometry relative="1" x="-0.0268" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-35" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontSize=96;" value="1" vertex="1">
+          <mxGeometry height="130" width="80" x="20" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-37" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontSize=96;" value="2" vertex="1">
+          <mxGeometry height="130" width="80" x="20" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="BIdB-lrbjuEXGsphb84a-38" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontSize=96;" value="3" vertex="1">
+          <mxGeometry height="130" width="80" x="20" y="2025" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

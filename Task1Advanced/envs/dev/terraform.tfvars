@@ -1,0 +1,9 @@
+name              = "dev-vm"
+zone              = "ru-central1-d"
+subnet_id         = "fl8fi7cmghj9bhcg22uc"
+platform_id       = "standard-v3"
+cores             = 2
+memory_gb         = 2
+boot_disk_size_gb = 10
+data_disk_size_gb = 10
+assign_public_ip  = false
